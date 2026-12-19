@@ -1,0 +1,10 @@
+/frames/
+/intro/frames/
+/intro/idle/
+/intro/intro
+/intro/heart.rgb
+/flight
+/print
+/audio/score.wav
+/release/*.html
+__pycache__/
