@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f0e9">
+<title>Сердце до симптомов · 15 сцен VERBA</title><style>/*CSS*/</style></head>
+<body>
+<div id="wrap">
+<header><div class="brand">Сердце до симптомов</div>
+<div id="tools"><select id="picker" aria-label="Выбор сцены"></select>
+<div class="seg"><button id="before" aria-pressed="false">V2</button><button id="after" aria-pressed="true" class="selected">Предложение</button></div>
+<button id="expand" title="Полный экран" aria-label="Полный экран"><svg viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6M3 14v6h6m6 0h6v-6"/></svg></button></div>
+</header>
+<div id="window"><div id="scene"></div><img alt="Исходная сцена V2" id="old" hidden><div id="movie" hidden><video id="inside" playsinline controls preload="none"></video><button id="closeFilm">К сцене</button></div></div>
+<div id="title"><h1 id="name"></h1><div class="nav">
+<button id="prev" aria-label="Предыдущая сцена"><svg viewBox="0 0 24 24"><path d="M5 12h14M11 6l-6 6 6 6"/></svg></button>
+<button id="next" aria-label="Следующая сцена"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</div></div>
+<div id="notes"><div><h2>Что меняется</h2><p id="edit"></p></div><div><h2>Как движется сцена</h2><p id="motion"></p></div></div>
+<footer><div>Сравнение 15 сцен · Переключайте V2 и предложение кнопками сверху. Листайте стрелками или свайпом.<br>Изображения V2 собраны из кода презентации. В браузере переносы строк могут отличаться.</div><button id="cite">Источники и оговорки</button></footer>
+<div id="sources" hidden>
+<p>Представлены эскизы для согласования. Подписи под кадром описывают замысел движения. Часть эффектов можно посмотреть в этом альбоме. Полёт в сцене 03 запускается по нажатию. В сцене 11 можно выделить строку с вопросом. Сравнивайте оба варианта клавишей V, вернитесь к началу клавишей Home.</p>
+<p>За основу взяты визуальные материалы VERBA Heart V2, снимки состояния её компонентов и авторские иллюстрации. Портреты, художественные модели и медицинский реквизит служат для объяснения темы. Схемы условны, данные клинического примера взяты из публикации. Медицинские решения обсуждают с врачом.</p>
+<p>К сцене 06. В классификации ESC 2024 к повышенному офисному давлению относят верхнее 120–139 или нижнее 70–89 мм рт. ст. при отсутствии критериев гипертонии. Для гипертонии достаточно достижения одного из порогов, верхнего 140 или нижнего 90 мм рт. ст. Повышение подтверждают повторными измерениями.</p>
+<p>К сценам 05 и 12. Стандартная SCORE2 разработана для людей 40–69 лет без установленного сердечно-сосудистого заболевания и диабета. В примере сравниваются две региональные оценки для одного профиля. Это не изменение состояния мужчины во времени.</p>
+<a href="https://www.vhlab.umn.edu/atlas/coronary-arteries/left-coronary-artery/index.shtml">Анатомия левой коронарной артерии</a>
+<a href="https://academic.oup.com/eurheartj/article/42/25/2439/6297709">SCORE2, 2021</a>
+<a href="https://academic.oup.com/eurheartj/article/45/38/3912/7741010">Давление, ESC 2024</a>
+<a href="https://academic.oup.com/eurheartj/article/46/42/4359/8234482">Липиды, ESC/EAS 2025</a>
+<a href="https://www.heart.org/en/health-topics/heart-attack/about-heart-attacks/acute-coronary-syndrome">Образование тромба, AHA</a>
+<a href="https://academic.oup.com/ajh/article/35/5/441/6429330">Артериальная жёсткость и CAVI</a>
+<a href="https://www.stroke.org/en/about-stroke/types-of-stroke/ischemic-stroke-clots">Ишемический инсульт, ASA</a>
+</div></div>
+<script>
+const $=s=>document.getElementById(s);
+const base=/*ASSETS*/{},getAsset=name=>base[name]||name,asset=name=>getAsset('assets/'+name);
+const story=/*DATA*/[];
+/*SLIDES*/
+const box=$('window'), sc=$('scene'), old=$('old'), movie=$('movie'), inside=$('inside');
+let i=Math.max(0,Math.min(14,(parseInt(location.hash.slice(1),10)||1)-1)),orig=false;
+const print=new URLSearchParams(location.search).has('print');
+if(print)document.body.className='capture';
+function resize(){
+ let k=Math.min(box.clientWidth/1600,box.clientHeight/900);sc.style.transform=(document.fullscreenElement?'translate(-50%,-50%) ':'')+'scale('+k+')';
+}
+function filmOff(){movie.hidden=true;inside.pause();if($('beat')&&!orig&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('beat').play().catch(()=>{})}
+function filmOn(){if($('beat'))$('beat').pause();if(!inside.src)inside.src=asset('preview.mp4');movie.hidden=false;inside.currentTime=0;inside.play().catch(()=>{})}
+function compare(v){
+ filmOff();orig=v;old.hidden=!v;
+ for(let [id,active] of [['before',v],['after',!v]]){$(id).classList.toggle('selected',active);$(id).setAttribute('aria-pressed',active)}
+ if(v&&$('beat'))$('beat').pause();
+ sc.style.visibility=v?'hidden':'visible';
+}
+function go(n){
+ i=Math.min(14,Math.max(0,n));let item=story[i];filmOff();
+ sc.className=(i===4?'dark ':'')+(print?'static':'motion');sc.innerHTML=data[i]()+mark(i+1,i===4);
+ old.src=getAsset('old/'+item.slug+'.webp');$('picker').value=i;
+ $('name').innerHTML='<span>'+num(i+1)+' / 15</span>'+item.title;
+ $('edit').textContent=item.edit;$('motion').textContent=item.motion;
+ $('prev').disabled=i===0;$('next').disabled=i===14;
+ if($('goFilm'))$('goFilm').onclick=filmOn;
+ if(i===8&&!print&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(const [j,path] of [...sc.querySelectorAll('.wave svg')].entries()){
+     const dist=[787,1207][j];
+     path.animate([{transform:'translateX(-'+dist+'px)'},{transform:'translateX(0)'}],{duration:2400,delay:180,easing:'cubic-bezier(.32,0,.38,1)',fill:'both'})
+   }
+ }
+ if($('beat')&&(print||matchMedia('(prefers-reduced-motion:reduce)').matches)){$('beat').autoplay=false;$('beat').pause()}
+ for(const q of sc.querySelectorAll('.method'))q.onclick=()=>{for(let z of sc.querySelectorAll('.method'))z.classList.toggle('on',q===z)};
+ compare(orig);resize();
+ if(!print)try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+function fullscreenMode(){
+ if(document.fullscreenElement){document.exitFullscreen();return}
+ const fn=box.requestFullscreen||box.webkitRequestFullscreen;
+ if(fn)try{const p=fn.call(box);if(p)p.catch(fallback);return}catch(e){}
+ fallback()
+}
+function fallback(){
+ document.body.classList.toggle('wide');resize()
+}
+$('picker').innerHTML=story.map((d,i)=>'<option value="'+i+'">'+num(i+1)+' · '+d.title+'</option>').join('');
+$('picker').onchange=e=>go(+e.target.value);
+$('closeFilm').onclick=filmOff;$('before').onclick=()=>compare(true);$('after').onclick=()=>compare(false);
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('expand').onclick=fullscreenMode;$('cite').onclick=()=>{$('sources').hidden=!$('sources').hidden;if(!$('sources').hidden)$('sources').scrollIntoView({block:'nearest'})};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+ if(!movie.hidden){if(e.code==='Escape')filmOff();return}
+ const k=e.code;
+ if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();go(i+1)}
+ if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();go(i-1)}
+ if(k==='KeyV')compare(!orig);if(k==='Home')go(0);if(k==='End')go(14);if(k==='KeyF')fullscreenMode();
+ if(k==='Escape')document.body.classList.remove('wide');
+});
+let start;box.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+box.addEventListener('touchend',e=>{if(!start||!movie.hidden)return;let a=e.changedTouches[0],x=a.clientX-start.clientX,y=a.clientY-start.clientY;if(Math.abs(x)>44&&Math.abs(x)>Math.abs(y)*1.5)go(i+(x<0?1:-1));start=null},{passive:true});
+box.addEventListener('click',e=>{if(i===2&&!orig&&movie.hidden&&!e.target.closest('button')&&window.innerWidth<760){filmOn();return}if((document.fullscreenElement||document.body.classList.contains('wide'))&&!e.target.closest('button,video')){if(document.body.classList.contains('wide'))fallback();else compare(!orig)}});
+window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(box);
+go(i);
+</script>
+</body></html>

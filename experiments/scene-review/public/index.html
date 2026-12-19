@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f0e9">
+<title>Сердце до симптомов · 15 сцен VERBA</title><style>@font-face{font-family:Book;src:url("assets/roman.woff")}@font-face{font-family:Book;src:url("assets/italic.woff");font-style:italic}@font-face{font-family:M;src:url("assets/sans.woff")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f2f0e9;color:#1b352c;font-family:M,Arial,sans-serif}button,a,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{background:transparent;padding:0;border:0}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #ba6b48;outline-offset:4px}button:disabled{opacity:.34;cursor:default}
+#scene{position:absolute;left:0;top:0;isolation:isolate;background:#faf7ef;width:1600px;height:900px;overflow:hidden;transform-origin:0 0;font-size:28px;color:#172f27;text-rendering:optimizeLegibility}
+#scene.dark{color:#fff8e8}#scene img{display:block}#scene .box{position:absolute;margin:0;padding:0}
+.hd,.txt,.mark{z-index:2}
+.hd,.sub,.lineitem .listnum{font-family:Book,Georgia,serif;letter-spacing:-.038em;line-height:.98;font-weight:400}
+.hd i{font-weight:400;color:#445e46}.dark .hd i{color:#f4deb2}
+.hd{white-space:nowrap}.txt{line-height:1.38;letter-spacing:-.012em}
+.txt.cap{font-weight:600;letter-spacing:.11em;line-height:1.34;text-transform:uppercase;color:#476049}.dark .txt.cap{color:#e3c794}.note{color:#395245}.number{font-variant-numeric:tabular-nums;mix-blend-mode:normal}.dark .number{mix-blend-mode:normal}
+.enterfilm{display:flex;align-items:center;gap:22px;font-size:28px}
+.enterfilm span{width:62px;height:62px;line-height:59px;font-size:35px;border:2px solid;border-radius:50%;font-family:Arial,sans-serif;transition:.25s}
+.enterfilm:hover span{background:#244737;color:#fdfaef}
+.cmp{display:grid;grid-template-columns:182px 277px 255px;font-size:27px;align-items:center;border-top:1.5px solid #a8a497;height:59px}
+.cmp:first-child{font-size:22px;color:#476049}.cmp:first-child em{color:#476049}.cmp em{color:#893b2e;font-style:normal}.cmp b{font-weight:600}.exposure{display:flex;align-items:center;gap:19px;color:#395646;font-size:22px}
+.exposure i{height:2px;flex:1;background:linear-gradient(90deg,#577861,#9b4834);position:relative}
+.exposure i:after{content:"";position:absolute;left:97%;top:-6px;width:13px;height:13px;border-radius:50%;background:#934a31}#scene.motion .exposure i:after{animation:dots 3s ease both}
+.cutpic{width:460px;height:345px;position:relative;overflow:hidden}
+.cutpic img{position:absolute;right:-79px;top:-62px;height:471px;width:auto}.trio .sub{font-size:54px;line-height:1.15;margin-top:23px;display:flex;gap:20px;align-items:baseline}
+.fig{color:#994731;font:22px M,sans-serif;letter-spacing:.02em}.subcopy{margin-top:9px;font-size:26px;line-height:1.28;max-width:427px}.pct{font-size:.62em}
+.method{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;font-size:27px;letter-spacing:-.025em;height:85px;border-top:1.5px solid #abb5a4;text-align:left;transition:color .2s,padding .25s}
+.method b{font-size:26px;color:#7a3e2d;letter-spacing:0;white-space:nowrap}.method.on,.method:hover{color:#914029;padding:0 15px;background:linear-gradient(90deg,#e3dbcaab,#f9efe000)}
+.lineitem{display:flex;align-items:center;height:78px;border-top:1.5px solid #9fafa3;gap:25px;font-size:29px;letter-spacing:-.012em}
+.lineitem .listnum{font-size:43px;line-height:1;color:#944733;width:55px;font-style:italic}
+.bullet{font-size:29px;display:flex;align-items:center;gap:19px}.bullet span{font:52px/42px Georgia;color:#924133}
+#scene.motion .living,#scene.motion .drift{animation:breath 22s ease-in-out infinite alternate}
+#scene.motion .seq{animation:rise .8s cubic-bezier(.2,.6,.3,1) both;animation-delay:calc(var(--i,0)*.29s + .18s)}
+#scene.motion .trio{animation-delay:calc(var(--i,0)*1.1s + .1s)}
+#scene.motion .late{animation:rise .9s 1.26s both}
+#scene.motion .streams{animation:wash 2.5s .05s both}
+#scene.motion .wave{clip-path:inset(0 5.3% 0 5.7%)}
+#scene.motion .vessel{animation:beat 4s infinite ease-in-out;transform-origin:67% 52%}
+#scene.motion .hd,#scene.motion .txt:not(.seq,.late,.cap,.note,.number){animation:rise .8s both}
+@keyframes wash{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes dots{from{left:0}to{left:99%}}
+@keyframes beat{0%,100%{transform:scale(1)}45%{transform:scale(1.018)}}
+@keyframes breath{from{transform:scale(1)}to{transform:scale(1.046)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#wrap{width:min(94vw,1536px);margin:auto;padding:18px 0 50px}header,#tools,#title,footer,.nav,.seg{display:flex;align-items:center}header{justify-content:space-between;gap:8px;padding:0 0 14px}header .brand{font:27px Book,Georgia,serif;white-space:nowrap}#tools{gap:26px;font-size:14px}
+#picker{max-width:295px;border:0;background:transparent;appearance:auto;height:42px}
+.seg{border-bottom:1px solid #acb7aa;gap:20px}.seg button{height:42px;border-bottom:2px solid transparent;margin-bottom:-1px;opacity:.72}.seg .selected{border-color:#253e32;opacity:1;font-weight:600}
+#window{position:relative;aspect-ratio:16/9;background:#f8f5ed;overflow:hidden;width:100%;isolation:isolate;touch-action:pan-y pinch-zoom}
+#old{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;z-index:5}#movie{position:absolute;inset:0;z-index:8;background:#120605}
+#movie video{width:100%;height:100%;display:block}#movie button{position:absolute;top:4%;right:3%;font-size:14px;padding:9px 14px;border:1px solid #fff7eb;background:#12170ec9;color:white;z-index:9}
+#title{justify-content:space-between;border-bottom:1px solid #a9b5a9;gap:12px;padding:15px 0}
+#title h1{font:400 clamp(28px,3vw,49px)/1.1 Book,serif;margin:0;letter-spacing:-.025em}#title h1 span{font:15px M,sans-serif;margin-right:21px;letter-spacing:.1em}
+.nav{gap:8px;flex:none}.nav button,#expand{width:44px;height:44px;font-size:24px;display:grid;place-items:center}button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round}
+.nav button{border:1px solid #8a9b8b;border-radius:50%}.nav button:hover:not(:disabled){background:#243f34;color:white}
+#notes{display:grid;grid-template-columns:1fr 1fr;gap:5%;font-size:clamp(16px,1.4vw,21px);line-height:1.5;margin:24px 0 36px}
+#notes p{margin:0}#notes h2{font-size:.68em;text-transform:uppercase;letter-spacing:.12em;color:#66513c;margin:0 0 .7em}
+footer{border-top:1px solid #bfcbbe;padding:15px 0;color:#485849;font-size:13px;line-height:1.5;gap:26px;justify-content:space-between}footer button{white-space:nowrap;text-decoration:underline}
+#sources{font-size:15px;line-height:1.55;max-width:960px}#sources a{display:inline-block;margin:6px 18px 5px 0}
+#window:fullscreen{background:black;margin:auto;height:100vh;width:100vw}
+#window:fullscreen #scene{top:50%;left:50%;transform-origin:center}
+@media(min-width:1050px){#wrap{width:min(94vw,max(940px,130vh),1536px)}}
+@media(max-width:820px){#wrap{width:100%;padding:8px 0 32px}header,#title,#notes,footer,#sources{margin-left:4%;margin-right:4%}
+header{display:block;padding-bottom:5px}header .brand{display:none}#tools{justify-content:space-between;gap:8px;font-size:13px}#picker{width:40vw;font-size:12px;text-overflow:ellipsis;max-width:200px}#expand{width:29px;flex-shrink:0}.seg{gap:13px}
+#notes{grid-template-columns:auto;gap:24px;font-size:17px;margin-top:22px}#title{padding:16px 0}#title h1{font-size:28px}#title h1 span{display:block;font-size:12px;margin-bottom:7px}.nav button{width:40px;height:40px}footer{display:block}footer button{margin-top:14px;min-height:35px}
+#movie button{font-size:12px;padding:5px 8px}#window{width:100%}}
+@media(max-width:365px){#tools{gap:4px;font-size:12px}#picker{width:103px}.seg{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#scene.static *{animation:none!important;transition:none!important}body.capture,body.capture #wrap{padding:0;margin:0;width:1600px;height:900px;overflow:hidden}body.capture header,body.capture #title,body.capture #notes,body.capture footer,body.capture #sources{display:none}
+[hidden]{display:none!important}
+body.wide{background:#10201b}body.wide #window{position:fixed;top:50%;left:50%;width:min(100vw,177.777dvh);height:auto;transform:translate(-50%,-50%);z-index:200;box-shadow:0 0 0 300vh #10201b}
+#scene .trio .sub{letter-spacing:-.03em}
+@media(orientation:landscape) and (max-height:550px){#wrap{padding-top:0}header{display:none}#window{max-width:177.777dvh;margin:auto}#title{padding-top:10px}body.wide #window{top:50%}}
+
+#scene .trio .subcopy{letter-spacing:-.004em}
+@media(max-width:740px){#goFilm:before{content:"";position:absolute;inset:-55px -40px;}}
+</style></head>
+<body>
+<div id="wrap">
+<header><div class="brand">Сердце до симптомов</div>
+<div id="tools"><select id="picker" aria-label="Выбор сцены"></select>
+<div class="seg"><button id="before" aria-pressed="false">V2</button><button id="after" aria-pressed="true" class="selected">Предложение</button></div>
+<button id="expand" title="Полный экран" aria-label="Полный экран"><svg viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6M3 14v6h6m6 0h6v-6"/></svg></button></div>
+</header>
+<div id="window"><div id="scene"></div><img alt="Исходная сцена V2" id="old" hidden><div id="movie" hidden><video id="inside" playsinline controls preload="none"></video><button id="closeFilm">К сцене</button></div></div>
+<div id="title"><h1 id="name"></h1><div class="nav">
+<button id="prev" aria-label="Предыдущая сцена"><svg viewBox="0 0 24 24"><path d="M5 12h14M11 6l-6 6 6 6"/></svg></button>
+<button id="next" aria-label="Следующая сцена"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</div></div>
+<div id="notes"><div><h2>Что меняется</h2><p id="edit"></p></div><div><h2>Как движется сцена</h2><p id="motion"></p></div></div>
+<footer><div>Сравнение 15 сцен · Переключайте V2 и предложение кнопками сверху. Листайте стрелками или свайпом.<br>Изображения V2 собраны из кода презентации. В браузере переносы строк могут отличаться.</div><button id="cite">Источники и оговорки</button></footer>
+<div id="sources" hidden>
+<p>Представлены эскизы для согласования. Подписи под кадром описывают замысел движения. Часть эффектов можно посмотреть в этом альбоме. Полёт в сцене 03 запускается по нажатию. В сцене 11 можно выделить строку с вопросом. Сравнивайте оба варианта клавишей V, вернитесь к началу клавишей Home.</p>
+<p>За основу взяты визуальные материалы VERBA Heart V2, снимки состояния её компонентов и авторские иллюстрации. Портреты, художественные модели и медицинский реквизит служат для объяснения темы. Схемы условны, данные клинического примера взяты из публикации. Медицинские решения обсуждают с врачом.</p>
+<p>К сцене 06. В классификации ESC 2024 к повышенному офисному давлению относят верхнее 120–139 или нижнее 70–89 мм рт. ст. при отсутствии критериев гипертонии. Для гипертонии достаточно достижения одного из порогов, верхнего 140 или нижнего 90 мм рт. ст. Повышение подтверждают повторными измерениями.</p>
+<p>К сценам 05 и 12. Стандартная SCORE2 разработана для людей 40–69 лет без установленного сердечно-сосудистого заболевания и диабета. В примере сравниваются две региональные оценки для одного профиля. Это не изменение состояния мужчины во времени.</p>
+<a href="https://www.vhlab.umn.edu/atlas/coronary-arteries/left-coronary-artery/index.shtml">Анатомия левой коронарной артерии</a>
+<a href="https://academic.oup.com/eurheartj/article/42/25/2439/6297709">SCORE2, 2021</a>
+<a href="https://academic.oup.com/eurheartj/article/45/38/3912/7741010">Давление, ESC 2024</a>
+<a href="https://academic.oup.com/eurheartj/article/46/42/4359/8234482">Липиды, ESC/EAS 2025</a>
+<a href="https://www.heart.org/en/health-topics/heart-attack/about-heart-attacks/acute-coronary-syndrome">Образование тромба, AHA</a>
+<a href="https://academic.oup.com/ajh/article/35/5/441/6429330">Артериальная жёсткость и CAVI</a>
+<a href="https://www.stroke.org/en/about-stroke/types-of-stroke/ischemic-stroke-clots">Ишемический инсульт, ASA</a>
+</div></div>
+<script>
+const $=s=>document.getElementById(s);
+const base=/*ASSETS*/{},getAsset=name=>base[name]||name,asset=name=>getAsset('assets/'+name);
+const story=[
+  {
+    "slug": "main",
+    "title": "Сердце до симптомов",
+    "edit": "Оставляю героиню V2 у окна. Собираю заголовок в две строки, убираю одинокое «до». Имя Юлии и специальность легче прочитать из зала.",
+    "motion": "Сначала видим женщину в мягком свете. На первой фразе Юлии переходим к крупному плану лица. Героиня задаёт вопрос из зала."
+  },
+  {
+    "slug": "no-symptoms",
+    "title": "Доктор, у меня ничего не болит",
+    "edit": "Убираю два бледных круга. Фразу «У меня ничего не болит» произносит героиня с обложки. Рядом появляются два вопроса о настоящем и будущем.",
+    "motion": "Сначала оставляю только реплику. После паузы появляется второй вопрос о риске. От лица переходим к работающему сердцу."
+  },
+  {
+    "slug": "heart-context",
+    "title": "Как сердце получает кровь",
+    "edit": "Сохраняю живое сердце. Из трёх пояснений оставляю в кадре одно. Именно здесь уместен пролёт внутрь левой коронарной артерии.",
+    "motion": "Пока Юлия говорит, сердце сокращается. По команде виден корень аорты, затем устье артерии. На развилке поток остаётся в движении."
+  },
+  {
+    "slug": "risk",
+    "title": "Риск и время",
+    "edit": "Сохраняю артерию V2 и меняю масштаб, чтобы сосуд не перекрывал слова. Убираю условные проценты накопления и номера стадий.",
+    "motion": "Показываем двух ровесников без жалоб. Появляются отличия в курении, давлении и липидах. Время отмечаем отдельно от оценки риска."
+  },
+  {
+    "slug": "score2",
+    "title": "Общий риск по SCORE2",
+    "edit": "Вместо мелких подписей на орбитах показываю данные для оценки риска. Крупное «10 лет» сразу задаёт срок, о котором говорит врач.",
+    "motion": "Линии сходятся у срока оценки. Выделяем верхнее давление. Этот показатель остаётся на экране, пока появляется тонометр."
+  },
+  {
+    "slug": "pressure",
+    "title": "«У меня рабочее 140»",
+    "edit": "Один и тот же сосуд в V2 иллюстрирует несколько тем. Здесь показываю человека с тонометром и оба порога офисного давления.",
+    "motion": "Сначала слышим привычное «рабочее 140». Затем разделяем верхнее и нижнее давление. Останавливаемся на необходимости повторных измерений."
+  },
+  {
+    "slug": "lipids",
+    "title": "Что стоит за холестерином",
+    "edit": "Сохраняю приближение к частице и делаю её заметнее. Два коротких пояснения разделяют смысл ЛПНП и липопротеина(а).",
+    "motion": "Из ряда частиц одна выходит в фокус. Юлия объясняет, почему цель для ЛПНП зависит от общего риска. Дальше видим стенку артерии."
+  },
+  {
+    "slug": "plaque",
+    "title": "Как образуется тромб",
+    "edit": "Сохраняю все три иллюстрации V2. Одинаково кадрирую один участок сосуда, чтобы глаз сразу находил место разрыва и растущий тромб.",
+    "motion": "Сначала видна бляшка, затем разрыв, затем тромб. Все три кадра остаются рядом для сравнения. Юлия подчёркивает, что возможны и другие сценарии."
+  },
+  {
+    "slug": "vascular-age",
+    "title": "Жёсткость артерий",
+    "edit": "Показываю две пульсовые волны одновременно. Так разницу можно увидеть без переключения экранов. Рядом поясняю границы метода CAVI.",
+    "motion": "Обе волны стартуют вместе. В один момент останавливаем их и сравниваем пройденное расстояние. Возраст в годах по этой схеме не вычисляем."
+  },
+  {
+    "slug": "stroke",
+    "title": "Если страдает мозг",
+    "edit": "Сохраняю отдельную сцену про ишемический инсульт. Увеличиваю сосудистую сеть и оставляю одну ясную связь между кровотоком и кислородом.",
+    "motion": "После паузы появляется новый анатомический план. Переход через светлый фон отделяет его от коронарной артерии и исключает намёк на перемещение тромба из неё."
+  },
+  {
+    "slug": "diagnostics",
+    "title": "От вопроса к исследованию",
+    "edit": "Вывожу все пять пар «вопрос и исследование» одновременно. Врач может выделить одну строку, а аудитория продолжит видеть остальные.",
+    "motion": "Сопоставляем ЭКГ и Холтер, затем ЭхоКГ, СМАД и CAVI. После выбора исследования возвращаемся к человеку, которому предстоит принять решение."
+  },
+  {
+    "slug": "case",
+    "title": "Один человек, две оценки",
+    "edit": "Сохраняю портрет и точные цифры из публикации SCORE2. Увеличиваю проценты. Под каждым числом указываю регион, чтобы исключить сравнение «до и после».",
+    "motion": "Сначала показываем данные мужчины. Затем рядом появляются две оценки на 10 лет. Самочувствие и показатели человека остаются прежними."
+  },
+  {
+    "slug": "choice",
+    "title": "На что можно повлиять",
+    "edit": "Герой клинического примера выходит на прогулку. Подробный перечень маркеров уступает место пяти понятным направлениям профилактики.",
+    "motion": "Сначала называем возраст и наследственность. Затем последовательно выделяем факторы, на которые можно влиять. Из них врач и пациент выберут приоритеты."
+  },
+  {
+    "slug": "90-days",
+    "title": "Следующие 90 дней",
+    "edit": "Сохраняю пять шагов. Убираю фиксированные дни 7, 21 и 45, чтобы условный календарь не выглядел обязательным графиком обследований.",
+    "motion": "Пункты появляются в порядке разговора с врачом. Последним выделяем срок повторной оценки. В финале на экране остаётся весь план для фотографии."
+  },
+  {
+    "slug": "final",
+    "title": "Возвращение к героине",
+    "edit": "Возвращаю женщину с обложки. В первой сцене она смотрела в окно, теперь идёт вдоль озера. Убираю длинный итоговый абзац.",
+    "motion": "Сначала оставляю пейзаж и тишину. Затем появляется один вопрос, с которым слушатель уйдёт домой. Кадр остаётся на экране во время обсуждения."
+  }
+]
+;
+const page=(x,y,w,html,cls='',css='')=>'<div class="box '+cls+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;'+css+'">'+html+'</div>';
+const txt=(x,y,w,s,f=32,css='',cls='')=>page(x,y,w,s,'txt '+cls,'font-size:'+f+'px;'+css);
+const head=(x,y,w,s,f=88,css='',cls='')=>page(x,y,w,s,'hd '+cls,'font-size:'+f+'px;'+css);
+const cap=(x,y,w,s,css='')=>txt(x,y,w,s,20,css,'cap');
+const hair=(x,y,w,color='#18342b44')=>page(x,y,w,'','','height:1.5px;background:'+color);
+const full=style=>page(0,0,1600,'','','height:900px;'+style);
+const photo=(name,css='',cl='')=>page(0,0,1600,'<img src="'+asset(name)+'" style="width:100%;height:100%;object-fit:cover" alt="">',cl,'height:900px;'+css);
+const num=i=>('0'+i).slice(-2);
+const grad=(dir,colors)=>full('background:linear-gradient('+dir+','+colors+')');
+const frame=(name,n,x,y,w,h,ax=.5,ay=.5,extra='',zoom=1)=>{
+ let fw=Math.max(w,h*1.5)*1.012*zoom,fh=fw/1.5;
+ return page(x,y,w,'<img class="living" src="'+asset(name+'.webp')+'" style="position:absolute;width:'+(fw*2)+'px;height:'+(fh*2)+'px;left:'+((w-fw)*ax-fw*(n%2))+'px;top:'+((h-fh)*ay-fh*(n>>1))+'px;transform-origin:'+(25+50*(n%2))+'% '+(25+50*(n>>1))+'%" alt="">','','height:'+h+'px;overflow:hidden;'+extra)
+};
+const cream=(from,to,col='#faf7ef')=>grad('90deg',col+' '+from+'%, '+col+'ee '+(from+(to-from)*.25)+'%,'+col+'00 '+to+'%');
+const note=(s,w=1460,x=82,y=827,css='')=>txt(x,y,w,s,21,'line-height:1.28;'+css,'note');
+function mark(i,dark=false){
+ return page(83,56,141,'<img src="'+asset('mark.png')+'" width="138" style="'+(dark?'filter:brightness(0) invert(1);':'filter:brightness(.39) sepia(.26) hue-rotate(80deg)')+'" alt="VERBA">','mark')+
+ txt(1453,58,70,num(i),23,'text-align:right;letter-spacing:2px;'+([2,7,11,13,14,15].includes(i)?'color:white;text-shadow:0 1px 7px #270f01;':''),'number');
+}
+const svg=(content,c='')=>page(0,0,1600,'<svg viewBox="0 0 1600 900" width="1600" height="900" xmlns="http://www.w3.org/2000/svg" fill="none">'+content+'</svg>',c,'pointer-events:none;');
+const ring=(x,y,r,col='#fff7df')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+col+'"/>';
+const actions=(s)=>'<div class="acts">'+s+'</div>';
+const nline=(n,x,y,text,w=735)=>page(x,y,w,'<span class="listnum">'+num(n)+'</span><span>'+text+'</span>','lineitem seq','--i:'+n);
+function filaments(){
+ let all='',pal=['#e6d0a1','#f7e9ce','#e0ae81','#d8cda3','#b5cbb4'];
+ for(let i=0;i<5;i++){
+  let y=312+94*i;
+  for(let j=0;j<27;j++){
+   let t=j/26-.5;const arc=156*t+Math.sin(5*i+3*j)*8;
+   all+='<path d="M 546 '+y+' C 742 '+(y+arc)+' 800 '+(486-arc*.86)+' 991 483 S 1290 '+(178+153*i-arc*.3)+' 1612 '+(165+140*i+arc)+'" stroke="'+pal[i]+'" stroke-width="1.2" opacity="'+(.1+Math.abs(t)*.27)+'" />';
+  }
+  all+='<circle cx="546" cy="'+y+'" r="5.5" fill="#f1d5a4"/>';
+ }
+ return svg('<defs><radialGradient id="forest"><stop offset="0" stop-color="#27483b"/><stop offset="1" stop-color="#172e27" stop-opacity=".96"/></radialGradient></defs>'+all+'<circle cx="1212" cy="483" r="218" fill="url(#forest)" stroke="#ecdab5" stroke-width="1.3"/><circle cx="1212" cy="483" r="239" stroke="#ecdab54a" stroke-width="1"/><circle cx="993" cy="483" r="7" fill="#ffe4a8"/>','streams');
+}
+function wave(y,front,color,del){
+ let z='';
+ for(let k=-17;k<=17;k++){
+ let d='M 93 '+(y+k*.9);
+ for(let x=96;x<=1518;x+=4){
+    let a=(x-front-2*k)/84;
+    let dep=-94*Math.exp(-a*a)+28*Math.exp(-((a+1.68)**2)*1.87)-22*Math.exp(-((a+2.62)**2)*2.5);
+    let f=y+dep*(1+.013*k)+k*.91+Math.sin(x*.008+k*.046)*k*.69;
+    d+=' L '+x+' '+f.toFixed(1)
+ }
+ z+='<path d="'+d+'" stroke="'+color+'" opacity="'+(k===0?1:.165)+'" stroke-width="'+(k===0?3.5:1.35)+'"/>';
+ }
+ return svg(z+'<circle cx="'+front+'" cy="'+(y-94)+'" r="9" fill="'+color+'"/><circle cx="'+front+'" cy="'+(y-94)+'" r="18" stroke="'+color+'" opacity=".55"/>','wave '+del)
+}
+const rows=[['Какова электрическая активность сейчас?','ЭКГ'],['Как меняется ритм в обычной жизни?','Холтер'],['Как устроено и работает сердце?','ЭхоКГ'],['Как меняется давление днём и ночью?','СМАД'],['Насколько жёсткие артерии?','VaSera / CAVI']];
+const data=[
+()=>photo('slide01-hero.webp','','drift')+grad('90deg','#faf7ed98 0%,#faf7ed7c 32%,#faf7ed00 65%')+
+ cap(88,193,850,'Профилактическая кардиология')+
+ head(78,252,912,'Сердце<br><i>до симптомов</i>',133)+
+ txt(87,553,675,'Как понять свой сердечно-сосудистый<br>риск и научиться им управлять',34)+
+ hair(87,707,95)+txt(87,738,850,'Юлия Кондальская',30,'font-weight:600')+
+ txt(87,791,880,'Врач-терапевт, кардиолог, заместитель главного врача<br>по медицинской части медицинского курорта VERBA',22),
+()=>frame('people',0,227,0,1373,900,.6,.45)+cream(19,51)+
+ head(76,186,796,'«Доктор, у меня<br><i>ничего не болит»</i>',91)+
+ txt(85,467,708,'Зачем идти к кардиологу,<br>если я хорошо себя чувствую?',35)+
+ hair(85,639,710)+
+ cap(87,685,255,'Сегодня')+txt(87,735,275,'Как я себя<br>чувствую?',30)+
+ cap(402,685,395,'В будущем')+txt(402,735,428,'От чего зависит<br>мой риск?',30,'','late'),
+()=>page(0,0,1600,'<video id="beat" width="1600" height="900" poster="'+asset('cover.jpg')+'" src="'+asset('idle.mp4')+'" muted autoplay loop playsinline></video>','','height:900px')+
+ cap(88,198,624,'Коронарные артерии')+head(81,248,745,'Как сердце<br><i>получает кровь?</i>',94)+
+ txt(87,531,604,'Коронарные артерии доставляют кровь к сердечной мышце.',34)+
+ page(86,734,550,'<button id="goFilm" class="enterfilm"><span><svg style="width:30px;height:30px;margin:14px" viewBox="0 0 28 28"><path d="M5 23 23 5M6 5h17v17"/></svg></span>Войти в артерию</button>'),
+()=>photo('vessel-mid.webp','left:370px;width:1420px;','vessel')+cream(39,62)+
+ head(79,163,842,'Один возраст.<br><i>Разный риск.</i>',90)+
+ txt(85,384,700,'Двое мужчин чувствуют себя хорошо.<br>Какие факторы действуют на них годами?',30)+
+ page(84,515,714,[
+ ['Фактор','Первый мужчина','Второй мужчина'],['Курение','Не курит','Курит'],['Давление','В норме','Повышено'],['ЛПНП','В пределах цели','Выше цели']
+ ].map((a,i)=>'<div class="cmp seq" style="--i:'+i+'"><b>'+a[0]+'</b><span>'+a[1]+'</span><em>'+a[2]+'</em></div>').join(''),'compare')+
+ page(85,819,695,'<span>Сегодня</span><i></i><span>Спустя годы</span>','exposure')+
+ note('Условный пример для двух ровесников.',680,84,756,'font-size:20px'),
+()=>full('background:radial-gradient(ellipse at 75% 58%,#375344,#112c25 70%)')+filaments()+
+ head(80,130,1450,'Как оценивают <i>общий риск?</i>',83)+
+ ['Возраст и пол','Курение','Верхнее давление','Общий холестерин и ЛПВП','Регион риска'].map((s,k)=>txt(87,289+k*94,455,s,30,'--i:'+k+';','seq')).join('')+
+ cap(1089,338,245,'SCORE2','text-align:center;color:#f6d59e;letter-spacing:5px')+
+ head(1000,357,423,'10',183,'text-align:center;letter-spacing:-5px;')+
+ head(1100,552,225,'<i>лет</i>',58,'text-align:center')+
+ txt(87,773,1440,'SCORE2 оценивает вероятность первого сердечно-сосудистого события за 10 лет.',31,'color:#f9eedc'),
+()=>frame('people',1,416,0,1184,900,.83,.55)+cream(39,64)+
+ cap(87,162,740,'Давление в кабинете врача')+
+ head(80,220,809,'«У меня рабочее <i>140</i>»',83)+
+ txt(88,369,648,'Повышенное давление можно годами не чувствовать.',33)+
+ hair(88,493,643)+
+ cap(89,527,705,'Гипертония  ·  ESC 2024')+
+ txt(87,578,761,'Верхнее ≥ 140 или нижнее ≥ 90',36,'font-weight:600;')+txt(88,668,687,'Повышенное давление ниже этих порогов<br>при верхнем 120–139 или нижнем 70–89.',28)+
+ note('Единицы измерения · мм рт. ст. Показания проверяют повторно.',769,88,814),
+()=>frame('objects',0,313,0,1287,900,.52,.58)+cream(27,54,'#faf4eb')+
+ head(80,163,840,'Что стоит за цифрой<br><i>холестерина?</i>',82)+
+ txt(88,404,640,'Холестерин ЛПНП',37,'font-weight:600;')+
+ txt(87,472,590,'Целевой уровень зависит от общего сердечно-сосудистого риска.',30)+
+ hair(88,600,586)+
+ txt(87,626,645,'Липопротеин(а)',37,'font-weight:600;','late')+
+ txt(87,687,544,'Его уровень во многом определяет наследственность.',30,'','late')+
+ note('Частица показана условно.',570,88,828),
+()=>head(79,130,1465,'Как образуется <i>тромб</i>',92)+
+ ['vessel-mid','thrombus-rupture','thrombus-formed'].map((f,i)=>page(84+i*488,278,460,'<div class="cutpic"><img src="'+asset(f+'.webp')+'" alt=""></div><div class="sub"><span class="fig">'+num(i+1)+'</span>'+['Бляшка','Разрыв','Тромб'][i]+'</div><div class="subcopy">'+['Кровь проходит по сосуду.','Покрышка бляшки разрывается.','Сгусток может перекрыть кровоток.'][i]+'</div>','trio seq','--i:'+i)).join('')+
+ note('Показан один из возможных сценариев.',1410,84,831),
+()=>full('background:linear-gradient(155deg,#fdfbf5,#eeede3)')+
+ head(80,126,1450,'Насколько эластичны <i>артерии?</i>',81)+
+ txt(86,259,1400,'У ровесников жёсткость сосудистой стенки может различаться.',31)+
+ cap(94,368,565,'Более эластичная артерия')+cap(94,551,565,'Более жёсткая артерия','color:#913e2e')+
+ wave(483,879,'#446b5a','slow')+wave(662,1299,'#a1432e','fast')+
+ txt(87,755,1460,'В VERBA жёсткость артерий дополнительно оценивают на аппарате VaSera по индексу CAVI.',28)+
+ note('Движение волны показано условно. CAVI не определяет точный возраст сосудов.',1480,87,824),
+()=>frame('objects',1,461,0,1139,900,.52,.5)+cream(30,54,'#f9f4e9')+
+ cap(87,173,625,'Ишемический инсульт')+head(80,242,740,'Что происходит<br><i>в мозге?</i>',93)+
+ txt(88,500,586,'Если артерия перекрыта, участок мозга получает меньше крови и кислорода.',34)+
+ txt(88,722,618,'Симптомы могут возникнуть внезапно.',29,'color:#823c2d','late'),
+()=>frame('objects',2,850,0,750,900,.62,.49)+cream(55,72,'#faf8f0')+
+ head(80,132,983,'Какое исследование<br><i>мне нужно?</i>',77)+
+ rows.map((a,i)=>page(86,363+i*85,842,'<button class="method" data-method="'+i+'"><span>'+a[0]+'</span><b>'+a[1]+'</b></button>','seq','--i:'+i)).join('')+
+ note('Врач выбирает исследования под конкретную задачу.',866,86,831),
+()=>photo('slide09-patient.webp','','drift')+cream(31,67)+
+ cap(87,148,852,'SCORE2    /    Учебный пример')+head(81,204,980,'50 лет. <i>Жалоб нет.</i>',94)+
+ txt(87,345,841,'Мужчина курит. Верхнее давление 140 мм рт. ст.<br>Общий холестерин 5,5 ммоль/л, ЛПВП 1,3 ммоль/л.',29)+
+ hair(85,481,828)+cap(88,514,831,'Риск первого события за 10 лет')+
+ head(79,551,412,'5,9<span class="pct">%</span>',122,'color:#244e3e;','seq')+head(507,551,390,'14<span class="pct">%</span>',122,'color:#923f2e;--i:2;','seq')+
+ txt(87,692,345,'Регион низкого риска',28)+txt(514,692,447,'Регион очень высокого риска',28)+
+ note('Пример из публикации SCORE2, European Heart Journal, 2021.',905,88,820),
+()=>frame('people',2,365,0,1235,900,.74,.44)+cream(38,59)+
+ head(81,148,811,'На что я могу<br><i>повлиять?</i>',95)+
+ txt(87,390,747,'Возраст и наследственность изменить нельзя.<br>Вместе с врачом выберите, с чего начать.',29)+
+ ['Контроль давления','Отказ от курения','Уровень атерогенных липидов','Показатели обмена веществ','Физическая активность'].map((s,i)=>page(87,548+i*58,710,'<span>·</span>'+s,'bullet seq','--i:'+i)).join(''),
+()=>frame('objects',3,620,0,980,900,.52,.4)+cream(43,64)+
+ head(78,149,908,'Ваши следующие<br><i>90 дней</i>',90)+
+ ['Оценить общий риск','Выбрать 1–3 главных фактора','Уточнить, нужны ли обследования','Согласовать с врачом план действий','Решить, когда проверить результат'].map((s,i)=>nline(i+1,86,390+i*78,s,755)).join('')+
+ note('Срок повторной оценки индивидуален.',780,87,827),
+()=>frame('people',3,0,0,1600,900,.5,.46)+grad('90deg','#f8f2e5eb 0%,#f8f2e5c2 24%,#f8f2e52e 54%,transparent 67%')+
+ cap(87,191,818,'Кардиология до симптомов')+
+ head(79,267,943,'Что я могу сделать<br><i>уже сегодня?</i>',98)+
+ txt(86,560,681,'Снизить риск до нуля невозможно.<br>Но на многое можно повлиять заранее.',31)+
+ txt(86,791,840,'Юлия Кондальская   ·   врач-терапевт, кардиолог',23)
+];
+
+const box=$('window'), sc=$('scene'), old=$('old'), movie=$('movie'), inside=$('inside');
+let i=Math.max(0,Math.min(14,(parseInt(location.hash.slice(1),10)||1)-1)),orig=false;
+const print=new URLSearchParams(location.search).has('print');
+if(print)document.body.className='capture';
+function resize(){
+ let k=Math.min(box.clientWidth/1600,box.clientHeight/900);sc.style.transform=(document.fullscreenElement?'translate(-50%,-50%) ':'')+'scale('+k+')';
+}
+function filmOff(){movie.hidden=true;inside.pause();if($('beat')&&!orig&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('beat').play().catch(()=>{})}
+function filmOn(){if($('beat'))$('beat').pause();if(!inside.src)inside.src=asset('preview.mp4');movie.hidden=false;inside.currentTime=0;inside.play().catch(()=>{})}
+function compare(v){
+ filmOff();orig=v;old.hidden=!v;
+ for(let [id,active] of [['before',v],['after',!v]]){$(id).classList.toggle('selected',active);$(id).setAttribute('aria-pressed',active)}
+ if(v&&$('beat'))$('beat').pause();
+ sc.style.visibility=v?'hidden':'visible';
+}
+function go(n){
+ i=Math.min(14,Math.max(0,n));let item=story[i];filmOff();
+ sc.className=(i===4?'dark ':'')+(print?'static':'motion');sc.innerHTML=data[i]()+mark(i+1,i===4);
+ old.src=getAsset('old/'+item.slug+'.webp');$('picker').value=i;
+ $('name').innerHTML='<span>'+num(i+1)+' / 15</span>'+item.title;
+ $('edit').textContent=item.edit;$('motion').textContent=item.motion;
+ $('prev').disabled=i===0;$('next').disabled=i===14;
+ if($('goFilm'))$('goFilm').onclick=filmOn;
+ if(i===8&&!print&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(const [j,path] of [...sc.querySelectorAll('.wave svg')].entries()){
+     const dist=[787,1207][j];
+     path.animate([{transform:'translateX(-'+dist+'px)'},{transform:'translateX(0)'}],{duration:2400,delay:180,easing:'cubic-bezier(.32,0,.38,1)',fill:'both'})
+   }
+ }
+ if($('beat')&&(print||matchMedia('(prefers-reduced-motion:reduce)').matches)){$('beat').autoplay=false;$('beat').pause()}
+ for(const q of sc.querySelectorAll('.method'))q.onclick=()=>{for(let z of sc.querySelectorAll('.method'))z.classList.toggle('on',q===z)};
+ compare(orig);resize();
+ if(!print)try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+function fullscreenMode(){
+ if(document.fullscreenElement){document.exitFullscreen();return}
+ const fn=box.requestFullscreen||box.webkitRequestFullscreen;
+ if(fn)try{const p=fn.call(box);if(p)p.catch(fallback);return}catch(e){}
+ fallback()
+}
+function fallback(){
+ document.body.classList.toggle('wide');resize()
+}
+$('picker').innerHTML=story.map((d,i)=>'<option value="'+i+'">'+num(i+1)+' · '+d.title+'</option>').join('');
+$('picker').onchange=e=>go(+e.target.value);
+$('closeFilm').onclick=filmOff;$('before').onclick=()=>compare(true);$('after').onclick=()=>compare(false);
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('expand').onclick=fullscreenMode;$('cite').onclick=()=>{$('sources').hidden=!$('sources').hidden;if(!$('sources').hidden)$('sources').scrollIntoView({block:'nearest'})};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+ if(!movie.hidden){if(e.code==='Escape')filmOff();return}
+ const k=e.code;
+ if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();go(i+1)}
+ if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();go(i-1)}
+ if(k==='KeyV')compare(!orig);if(k==='Home')go(0);if(k==='End')go(14);if(k==='KeyF')fullscreenMode();
+ if(k==='Escape')document.body.classList.remove('wide');
+});
+let start;box.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+box.addEventListener('touchend',e=>{if(!start||!movie.hidden)return;let a=e.changedTouches[0],x=a.clientX-start.clientX,y=a.clientY-start.clientY;if(Math.abs(x)>44&&Math.abs(x)>Math.abs(y)*1.5)go(i+(x<0?1:-1));start=null},{passive:true});
+box.addEventListener('click',e=>{if(i===2&&!orig&&movie.hidden&&!e.target.closest('button')&&window.innerWidth<760){filmOn();return}if((document.fullscreenElement||document.body.classList.contains('wide'))&&!e.target.closest('button,video')){if(document.body.classList.contains('wide'))fallback();else compare(!orig)}});
+window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(box);
+go(i);
+</script>
+</body></html>
