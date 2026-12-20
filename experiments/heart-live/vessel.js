@@ -98,27 +98,40 @@ window.vesselInit = function vesselInit(host) {
     c.drawImage(plates[0],535+cx-70,40+cy-70,140,140,-70,-70,140,140);
     return layer;
   }
-  // Warm refracted light and mantle of an enlarged, schematic lipoprotein.
+  // Enlarged particles for this diagram. Illuminate the lipid core and its
+  // phospholipid mantle independently, then rotate the apoprotein with flow.
   function lipid() {
-    const orb=canvas(96,96), c=orb.getContext('2d');
-    const g=c.createRadialGradient(34,26,2,48,48,43);
-    [[0,'#fff3c3'],[.32,'#ffc76b'],[.67,'#da771e'],[.84,'#a3420d'],[.92,'#ef9f49'],[1,'#ffce8780']].forEach(([t,v])=>g.addColorStop(t,v));
-    c.fillStyle=g; c.beginPath(); c.arc(48,48,43,0,7); c.fill();
-    for(let i=0;i<61;i++) {
-      const a=i*2.4,d=40*Math.sqrt((i+1)/61);
-      c.fillStyle=i%2?'#fff4ca98':'#92420e75';
-      c.beginPath(); c.arc(48+d*Math.cos(a),48+d*Math.sin(a),1+i%4*.58,0,7); c.fill();
+    const orb=canvas(160,160), c=orb.getContext('2d');
+    c.translate(80,80);
+    function ball(x,y,r,colors) {
+      const g=c.createRadialGradient(x-r*.45,y-r*.52,0,x,y,r);
+      for(const [u,color] of colors)g.addColorStop(u,color);
+      c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();
     }
-    c.strokeStyle='#ffe5ae'; c.lineWidth=2.7;
-    c.beginPath(); c.moveTo(8,49); c.bezierCurveTo(38,88,57,10,87,39); c.stroke();
+    ball(0,0,79,[[0,'#fff7cd'],[.56,'#ffbd6760'],[1,'#ffae3600']]);
+    ball(0,0,52,[[0,'#fff5c4'],[.35,'#fbae42'],[.65,'#d57221'],[.84,'#bd4919'],[.94,'#faa343'],[1,'#ffe3b4']]);
+    const pearl=[[0,'#fffdef'],[.26,'#fff9d5'],[.57,'#ffca88'],[.89,'#be5322'],[1,'#ffc77b']];
+    for(let i=0;i<112;i++) {
+      const a=i*2.399963,d=51*Math.sqrt((i+.55)/112),x=Math.cos(a)*d,y=Math.sin(a)*d;
+      c.globalAlpha=.34+.64*d*d/2601;
+      ball(x,y,4+(i%3)*.86,pearl);
+    }
+    c.globalAlpha=1;
+    c.beginPath();c.moveTo(-38,32);c.bezierCurveTo(-35,-6,7,30,8,-7);c.bezierCurveTo(9,-26,31,-13,33,-35);
+    c.lineCap='round';c.strokeStyle='#9637108d';c.lineWidth=12;c.stroke();
+    c.strokeStyle='#ffbd84';c.lineWidth=9;c.stroke();
+    c.translate(-1.25,-2);c.strokeStyle='#ffe5c1';c.lineWidth=4;c.stroke();
     return orb;
   }
   const particle=lipid();
   function dot(t,r,size,opacity,angle) {
     const [x,y]=at(t,r);
-    ctx.save(); ctx.globalAlpha=clamp(opacity);
-    ctx.translate(x,y); ctx.rotate(angle);
-    ctx.drawImage(particle,-size,-size,2*size,2*size);
+    ctx.save();ctx.globalAlpha=clamp(opacity);
+    ctx.translate(x,y);
+    ctx.save();ctx.rotate(angle);ctx.drawImage(particle,-size,-size,2*size,2*size);ctx.restore();
+    const spec=ctx.createRadialGradient(-.27*size,-.31*size,0,-.27*size,-.31*size,.34*size);
+    spec.addColorStop(0,'#ffffff');spec.addColorStop(.38,'#fffad2b8');spec.addColorStop(1,'#fffac900');
+    ctx.globalCompositeOperation='screen';ctx.fillStyle=spec;ctx.fillRect(-size,-size,size*2,size*2);
     ctx.restore();
   }
   const lanes=[.30,.57,.77,.42,.64,.39,.73,.54,.27,.65,.46,.77,.31,.57,.42,.69,.34,.72,.50];
@@ -176,21 +189,39 @@ window.vesselInit = function vesselInit(host) {
     ctx.restore();
   }
   function lipids(time,stage) {
-    ctx.save(); ctx.clip(rim);
-    for(let i=0;i<10;i++) {
-      const t=cycle(time*.156+i*.31);
-      const r=.47+.30*Math.sin(i*5+t*3);
-      dot(t,r,9+11*t, .97*ease(t/.16)*ease((.888-t)/.16),i+time*.7);
+    const beat=time/.92,flow=time*.158-.0063*Math.sin((beat-.24)*6.2832);
+    ctx.save();ctx.clip(rim);
+    // The retention zone is lit from inside. The glow tracks the inner edge
+    // of the endothelium as plaque encroaches upon the lumen.
+    const glow=ease(stage)*(.84+.14*Math.cos(beat*6.2832));
+    if(glow>0){
+      ctx.save();ctx.globalCompositeOperation='screen';
+      for(let i=0;i<5;i++){
+        const [x,y]=at(.32+i*.055,.97);
+        const g=ctx.createRadialGradient(x,y,0,x,y,76);
+        g.addColorStop(0,'#ffb454');g.addColorStop(1,'#ed682400');
+        ctx.globalAlpha=.24*glow;ctx.fillStyle=g;ctx.fillRect(x-77,y-77,154,154);
+      }
+      ctx.restore();
+    }
+    for(let i=0;i<25;i++){
+      const far=i>=11, t=cycle(i*.381966+flow*(far?.79:1));
+      const r=.51+.29*Math.sin(i*8+t*3)+.04*Math.sin(t*12-i*3);
+      const size=(9+14*t)*(far?.42+.23*cycle(i*.74):.86+.22*cycle(i*.618));
+      const strength=(far?.55:.99)*ease(t/.16)*ease((.897-t)/.16);
+      dot(t,r,size,strength,i+time*.6*Math.cos(4*i)+.18*Math.sin(beat*3+i));
     }
     ctx.restore();
     if(stage<=0)return;
-    // Particles cross the luminal boundary, then remain in the intima.
-    for(let i=0;i<13;i++){
-      const t=.29+.278*cycle(i*.618);
-      const u=ease((stage*1.75-i*.056)/1.04);
+    // As the deposit matures, the individually enlarged particles dissolve
+    // into the existing texture of the lesion. No abrupt size changes.
+    for(let i=0;i<15;i++){
+      const t=.281+.282*cycle(i*.618);
+      const u=ease((stage*1.78-i*.054)/1.03);
       if(u<=0)continue;
-      const lateral=mix(.61+.14*Math.sin(i),1.073+.044*Math.cos(i*1.4),u);
-      dot(t-.12*(1-u),lateral,14-i%3*1.3,u*(.9-.25*u)*clamp(2-stage),i*2+u*3);
+      const lateral=mix(.55+.19*Math.sin(i),1.047+.049*Math.cos(i*1.4),u);
+      const opacity=ease(u*4)*(.92-.11*u)*(1-ease((stage-1.16-.12*Math.sin(i))/.71));
+      dot(t-.137*(1-u),lateral,15.9-i%3*1.35,opacity,i*2+u*3);
     }
   }
   let mode='years', value=0, phase=0, last=0, elapsed=0, running=0, inFrame=true, geomKey='';

@@ -27,26 +27,10 @@ function risk(){
  text('riskNote',note);
  vMode('years',choices.some(Boolean)?t:0);
 }
-function drawLines(){
- let paths='';
- for(let k=0;k<5;k++){
-   let y=k*100+50;
-   paths+='<g class="fil" fill="none" stroke="'+['#ffdea7','#e7ca9d','#f4ac72','#d3cf9b','#c0d6ae'][k]+'">';
-   for(let j=-14;j<=14;j++){
-     let u=j/14,b=80*u+8*Math.sin(j*2+k),z=110+k*72;
-     let d='M 0 '+y+' C 102 '+(y+b)+' 163 '+(251-b*.87)+' 270 250 S 505 '+(z-b*.49)+' 628 '+(k*125+b);
-     paths+='<path d="'+d+'" stroke-width=".9" opacity="'+(.15+.24*Math.abs(u))+'"/>';
-     if(j===0)paths+='<path class="trace" stroke-width="2.2" opacity=".87" style="animation-delay:-'+(k*.72)+'s" d="'+d+'"/>';
-   }
-   paths+='</g>';
- }
- $('paths').innerHTML=paths;
-}
-drawLines();
+window.mountTree();
 function score(k=-1,sample=false,region=false){
  fac=k;ex=sample;low=region;
  press('[data-factor]',sample?4:k);
- all('.fil').forEach((g,i)=>g.classList.toggle('pick',i===(sample?4:k)));
  $('dial').classList.toggle('example',sample);
  text('digits',sample?(low?'5,9%':'14,0%'):'10');text('period',sample?'за 10 лет':'лет');
  $('region').hidden=!sample;
@@ -77,7 +61,7 @@ function lipid(k){
 function layer(k){
  wall=k;art(4);press('[data-lip]',k);vMode('lipids',k);
  text('lipTitle','Как образуется<br><i>бляшка?</i>');text('lipText',wallText[k]);
- text('lipNote','Учебная модель. Процесс может занимать годы.');
+ text('lipNote','Частицы увеличены. Бляшка может расти годами.');
  text('intoWall','<span class="play"></span>'+(k===2?'К липидному профилю':['Задержка частиц','Рост бляшки'][k]));
  all('#lipTabs button').forEach((b,i)=>b.textContent=['Поток','Стенка','Бляшка'][i])
 }
@@ -88,7 +72,7 @@ function brain(k){
 function play(v){if(rendering)return;v.play().catch(()=>{if(v===flight){$('hold').textContent='Пуск';stop()}})}
 function go(n,route=true){
  if(!pages.includes(n))n=1;
- if(!running)pausedRun=false;
+ if(!running){pausedRun=false;text('autoLabel','Автопоказ')}
  const previous=page;page=n;
  if(inFilm)leaveFilm();
  all("article").forEach(el=>el.hidden=el.id!=="s"+n);
@@ -127,6 +111,7 @@ function steady(){
 }
 function filmTime(){
  let t=flight.currentTime;seek.value=t;fill(seek);
+ film.style.setProperty('--shift',(-70.2+4.6*smooth((t-3)/3)+10.04*smooth((t-15)/3.4))+'dvh');
  text('noteText',t<5.8?'От корня аорты…':t<10?'…в левую коронарную артерию.':t<16?'Кровь несёт кислород сердечной мышце.':'По ветвям артерии кровь идёт дальше.');
 }
 function enterFilm(){
@@ -173,9 +158,14 @@ on('close',()=>dialog.close());dialog.onclick=e=>{if(e.target===dialog)dialog.cl
 if(!document.fullscreenEnabled)$('expand').hidden=true;
 on('expand',async()=>{dialog.close();if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()});
 document.onfullscreenchange=()=>text('expand',document.fullscreenElement?'Выйти из полного экрана':'На весь экран');
-window.onhashchange=()=>{stop();go(+location.hash.slice(1))};
+window.onhashchange=()=>{if(opening)finishIntro(false);stop();go(+location.hash.slice(1))};
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(opening){
+  if(e.key==='Escape'||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();finishIntro()}
+  else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleIntro()}
+  return
+ }
  if(pausedRun&&e.target.id!=='auto'){pausedRun=false;text('autoLabel','Автопоказ')}
  if(e.key==='Escape'){stop();if(inFilm)leaveFilm();return}
  if(e.target.tagName==='INPUT')return;
@@ -186,7 +176,7 @@ document.addEventListener('keydown',e=>{
  if(/^[1-8]$/.test(e.key)){stop();go(pages[+e.key-1])}
 });
 let swipe=null;
-document.addEventListener('touchstart',e=>{swipe=!dialog.open&&!e.target.closest('input,button,a')&&e.touches.length===1?e.touches[0]:null},{passive:true});
+document.addEventListener('touchstart',e=>{swipe=!opening&&!dialog.open&&!e.target.closest('input,button,a')&&e.touches.length===1?e.touches[0]:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!swipe)return;let dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;swipe=null;
  if(Math.max(Math.abs(dx),Math.abs(dy))>52)move((Math.abs(dx)>Math.abs(dy)?dx:dy)<0?1:-1)
 },{passive:true});
@@ -209,7 +199,7 @@ function atTime(t){
  }
  if(n===7){
   let l=d<3050?-1:d<4720?0:d<6810?1:2;
-  if(l!==wall)layer(l)
+  if(l!==wall){if(l<0)lipid(0);else layer(l)}
  }
  if(n===10){
   let b=d<3250?0:d<5900?1:2;if(stroke!==b)brain(b)
@@ -228,6 +218,7 @@ function tick(now){
  if(running)anim=requestAnimationFrame(tick);
 }
 function start(from){
+ if(!pausedRun){flight.muted=true;text('audio','Звук')}
  if(!pausedRun){if(inFilm)leaveFilm();go(from);clock=starts[from]}
  else if(inFilm&&!flight.ended){play(flight);text('hold','Пауза')}
  base=performance.now()-clock;running=true;pausedRun=false;body.classList.add('running');
@@ -238,11 +229,74 @@ function pauseShow(){
  if(inFilm){flight.pause();text('hold','Пуск')}
  text('autoLabel','Продолжить')
 }
-on('auto',()=>running?pauseShow():start(page));
-on('replay',()=>{dialog.close();pausedRun=false;start(1)});
+const intro=$('intro'),prologue=$('prologue'),cue=$('cue');
+let introSeen=false,opening=false,continueAfter=false,introRAF=0,introToken=0;
+const lines=[
+ [.35,4.85,'Сердце может <i>молчать.</i>'],
+ [5.22,12.2,'Изменения в коронарных сосудах начинаются <i>раньше симптомов.</i>'],
+ [18,22.15,'Их можно увидеть <i>вовремя.</i>']
+];
+function introState(){
+ text('sound',intro.muted?'Включить звук':'Выключить звук');
+ text('introHold',intro.paused?'Пуск':'Пауза')
+}
+function renderIntro(){
+ if(!opening)return;
+ const t=intro.currentTime;
+ if(t>=23.965){finishIntro();return}
+ const line=lines.find(([a,b])=>a<=t&&t<=b);
+ if(line){
+  text('cue',line[2]);cue.classList.toggle('long',line===lines[1]);
+  cue.style.opacity=smooth((t-line[0])/.54)*smooth((line[1]-t)/.58)
+ }else cue.style.opacity=0;
+ intro.style.objectPosition=(50-34*smooth((t-21)/1.9))+'% 50%';
+ prologue.style.opacity=1-smooth((t-22.44)/1.49);
+ $('introProgress').style.transform='scaleX('+cap(t/24)+')';
+ if(!intro.paused)introRAF=requestAnimationFrame(renderIntro)
+}
+function finishIntro(advance=continueAfter){
+ if(!opening)return;
+ ++introToken;introSeen=true;opening=false;cancelAnimationFrame(introRAF);
+ intro.pause();prologue.hidden=true;$('show').inert=false;
+ body.classList.remove('opening');body.classList.add('afterFilm');
+ setTimeout(()=>body.classList.remove('afterFilm'),850);
+ if(advance){start(1);if(document.hidden)pauseShow()}
+}
+function runIntro(){
+ const id=introToken;
+ $('launch').hidden=true;
+ intro.play().catch(()=>{
+  if(id!==introToken||!opening||document.hidden)return;
+  if(intro.error){finishIntro();return}
+  if(!intro.muted){intro.muted=true;introState();runIntro();return}
+  $('launch').hidden=false;introState()
+ })
+}
+function startIntro(advance,sound){
+ stop();pausedRun=false;go(1,false);opening=true;continueAfter=advance;
+ ++introToken;body.classList.add('opening');$('show').inert=true;
+ prologue.hidden=false;prologue.style.opacity=1;intro.muted=!sound;
+ if(intro.error)intro.load();
+ intro.currentTime=0;introState();renderIntro();runIntro()
+}
+function toggleIntro(){if(intro.paused)runIntro();else intro.pause()}
+intro.addEventListener('play',()=>{cancelAnimationFrame(introRAF);introState();renderIntro()});
+intro.addEventListener('pause',()=>{cancelAnimationFrame(introRAF);if(opening)prologue.style.opacity=1;introState()});
+intro.addEventListener('ended',()=>finishIntro());
+intro.addEventListener('error',()=>finishIntro());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&opening)intro.pause()});
+on('skip',()=>finishIntro());on('introHold',toggleIntro);
+on('launch',()=>{intro.muted=false;introState();runIntro()});
+on('sound',()=>{intro.muted=!intro.muted;introState();if(intro.paused)runIntro()});
+on('reel',()=>startIntro(false,true));
+on('auto',()=>running?pauseShow():page===1&&!pausedRun&&!introSeen?startIntro(true,true):start(page));
+
+on('replay',()=>{dialog.close();startIntro(true,true)});
 document.addEventListener('pointerdown',e=>{if(pausedRun&&!e.target.closest('#auto')){pausedRun=false;text('autoLabel','Автопоказ')}},{capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pauseShow()});
 go(+location.hash.slice(1)||1,false);
+const playAll=new URLSearchParams(location.search).get('play')==='1';
+if(!rendering&&!location.hash&&(playAll||!reduced.matches))startIntro(playAll,false);
 if(rendering){
  body.classList.add('render');
  const ready=Promise.all(['objects.webp','people.webp','slide01-hero.webp','vessel-mid.webp','vessel-early.webp','vessel-late.webp','vessel-pressure-peak.webp'].map(n=>{const i=new Image;i.src='assets/'+n;return i.decode()}));
@@ -253,6 +307,9 @@ if(rendering){
  };
  window.captureFrame=async t=>{
   await ready;const d=atTime(t);
+  if(page===5)window.paintTree(d/1000);
+  if(page===6)window.pulseAt(d/1000);
+  if(page===7)window.lipidAt(d/1000);
   if(page===3&&inFilm)await seekTo(flight,Math.min(19.958,2.6+(d-3200)/1000));
   else if(page===3)await seekTo(heart,(d%1000)/1000);
   if(page===4||page===6||page===7){

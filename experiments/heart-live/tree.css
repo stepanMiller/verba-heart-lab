@@ -1,0 +1,26 @@
+#a5 {
+  background:radial-gradient(ellipse 41% 47% at 69% 49%,#42563d 0%,#223f32 48%,transparent 91%),
+    linear-gradient(142deg,#0c2821,#14352e 60%,#112e26);
+}
+#s5 .silk {inset:-18% -10% -18% 22%;pointer-events:none}
+#s5 .silk canvas {display:block;width:100%;height:100%;pointer-events:none}
+#s5 .dial {
+  color:#fff7e5;
+  background:radial-gradient(circle at 13% 43%,#345441 0%,#223f33 43%,#17362b 74%,#18382e);
+  border-color:#f7d99aac;
+  box-shadow:inset 1px 0 14px #ffe2b112,0 0 0 .73rem #18352d69,0 0 0 .8rem #f6d4964d,0 0 2.5rem #10251d88;
+}
+#s5 .dial:after {box-shadow:0 0 .8em .12em #ffc5608c,0 0 .24em #ffcf83}
+#s5 .factors button:after {background:#ffdfaf;box-shadow:0 0 .49rem #ffb55d9e,0 0 0 .26rem #ffecad0f}
+#s5 .factors [aria-pressed=true]:after {background:#fff6d2;box-shadow:0 0 .9rem .18rem #ffb65bc2,0 0 0 .54rem #ffecad21}
+#s5 .factors [aria-pressed=true] {color:#ffdc94}
+#s5 .explain .lead {text-wrap:pretty}
+@media(max-aspect-ratio:105/100) {
+  #s5 .silk {left:32%;right:-9%;top:-10%;bottom:-10%}
+  #s5 .factors button:after {box-shadow:0 0 1.8rem #ffb55d9e,0 0 0 .65rem #ffecad12}
+  #s5 .factors [aria-pressed=true]:after {box-shadow:0 0 2.2rem .8rem #ffb65bc2,0 0 0 1.1rem #ffecad21}
+  #s5 .dial {box-shadow:0 0 0 1.1rem #18352d69,0 0 0 1.3rem #f6d49656,0 0 4rem #10251d88}
+  #s5 .explain .lead{height:auto;min-height:4.3em}
+  #s5 .explain {height:max(31rem,122px)}
+  #s5 .explain .textbtn {margin-top:.65em}
+}

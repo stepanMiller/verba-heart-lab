@@ -1,0 +1,52 @@
+#reel{display:none;width:auto;padding:0 1.08em;border-radius:28px;color:var(--sage)}
+[data-page="1"]:not(.running) #reel{display:flex}
+#reel:after{content:"";height:1.25em;width:1px;background:#182d253a;position:relative;left:1em}
+#prologue{position:fixed;inset:0;z-index:90;background:var(--paper);overflow:hidden;isolation:isolate}
+#intro{width:100%;height:100%;display:block;object-fit:contain}
+#introProgress{position:absolute;bottom:0;left:0;background:#9a4c29a1;height:3px;transform-origin:left;width:100%;transform:scaleX(0)}
+#cue{display:none}
+.moviebar{position:absolute;left:max(2.7vw,env(safe-area-inset-left));right:max(2.7vw,env(safe-area-inset-right));top:max(15px,3.4dvh,env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+#prologue button{color:var(--ink);background:rgba(255,253,244,.87);box-shadow:inset 0 0 0 1px #17392626;border-radius:28px;min-height:42px;font:550 clamp(13px,1.05vw,17px) M,sans-serif;padding:0 1.15em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#prologue button:hover,#reel:hover{background:#fffef5}
+#skip{margin-left:auto}
+#prologue #launch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:54px;font-size:16px;white-space:nowrap}
+#prologue:has(#launch:not([hidden])) #introHold,#prologue:has(#launch:not([hidden])) #sound{visibility:hidden}
+.opening #s1 .copy>*{animation:none;opacity:0}
+.opening #show :is(nav,header,.pacer){visibility:hidden}
+.afterFilm #show :is(nav,header){animation:appearIntro .75s ease both}
+@keyframes appearIntro{from{opacity:0}to{opacity:1}}
+#heart,#flight{filter:sepia(.14) saturate(.9) brightness(1.018)}
+@media(min-aspect-ratio:106/100){.watching #heart{left:50%;scale:1.065;transition:left .38s var(--ease),scale .43s var(--ease)}}
+@media(max-aspect-ratio:105/100){
+ #intro{width:100%;height:71dvh;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(black 55%,transparent 76%);mask-image:linear-gradient(black 55%,transparent 76%)}
+ #cue{display:block;position:absolute;inset:53% 6% 12%;text-align:center;font:400 min(9.2vw,5.6dvh) / 1.03 Book,serif;letter-spacing:-.036em;text-wrap:balance;align-content:center}
+ #cue i{color:var(--sage)}
+ #cue.long{font-size:min(8.6vw,5dvh)}
+ #prologue #launch{top:39%}
+ .moviebar{gap:5px;left:3.4vw;right:3.4vw}
+ #prologue .moviebar button{padding:0 clamp(9px,3vw,16px)}
+ #reel{padding:0 .87em}#reel:after{left:.86em}
+ [data-page="1"] #auto{padding:0 .85em}
+}
+@media(max-width:365px){
+ [data-page="1"] nav{font-size:12px}
+ [data-page="1"] #reel,[data-page="1"] #auto{padding:0 .6em}
+ #prologue .moviebar button{font-size:12px;padding:0 8px}
+}
+@media(max-aspect-ratio:64/100){
+ .filmstage{transform:none;top:0;height:56dvh;overflow:hidden;aspect-ratio:auto}
+ .filmstage #flight,.filmstage #fork{width:111.1111dvh;height:62.5dvh;inset:0 auto auto calc(50% + var(--shift,-70.2dvh));transition:left .28s linear}
+ .filmstage:after{position:absolute;content:"";inset:0;background:linear-gradient(180deg,#23090950 0,transparent 22% 69%,#230909 100%)}
+ #movieNote{top:53.6%}
+ #noteText{font-size:min(8.55rem,4.55dvh);line-height:1.01;margin-top:2.5rem;text-wrap:balance}
+ #backHeart{background:#270e0bd9}
+}
+@media(max-aspect-ratio:64/100) and (max-height:745px){
+ #movieNote{top:51%}#noteText{font-size:min(7.6rem,4dvh)}
+}
+@media(min-aspect-ratio:65/100) and (max-aspect-ratio:105/100){
+ .filmstage{top:30%;width:100%;max-height:42dvh}
+ #movieNote{top:53%}#noteText{font-size:min(6.5rem,4.55dvh);margin-top:1.25rem}
+}
+
+@media(max-aspect-ratio:64/100){.filmstage:after{bottom:-1px}}

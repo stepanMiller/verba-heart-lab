@@ -116,9 +116,16 @@ window.brainInit = function brainInit(host) {
           start=min(start,max(0,i-1)); end=min(pts.length,i+2);
         }
       }
-      ribbon(pts,1.07,'#db3b20',.71*opacity*perfusion,0,start,end);
-      ribbon(pts,.57,'#ffb376',.76*opacity*perfusion,-.18,start,end);
-      ribbon(pts,.21,'#ffe2b2',.82*opacity*perfusion,-.28,start,end);
+      // Warm scattering around the travelling peak follows the same branch
+      // as the reflection. Both cease downstream when the branch occludes.
+      const light=opacity*perfusion;
+      ribbon(pts,3.75,'#ffbc72',.089*light,0,start,end);
+      ribbon(pts,2.39,'#ffac54',.139*light,0,start,end);
+      ribbon(pts,1.49,'#ff8c4a',.204*light,0,start,end);
+      ribbon(pts,1.07,'#db3b20',.71*light,0,start,end);
+      ribbon(pts,.75,'#ffa15a',.8*light,-.075,start,end);
+      ribbon(pts,.49,'#ffcb83',.93*light,-.15,start,end);
+      ribbon(pts,.195,'#fff3ca',.95*light,-.24,start,end);
     }
   }
 
