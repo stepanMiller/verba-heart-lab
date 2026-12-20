@@ -288,3 +288,49 @@ details p{margin-top:12px}
  #a7.on .lipid{animation:focusLipid 1.45s var(--ease) both}
  @keyframes focusLipid{from{filter:blur(10px) saturate(.64)}to{filter:none}}
 }
+/* Keep presentation controls clear of the host's bottom corner controls. */
+@media(min-aspect-ratio:106/100){
+ nav{bottom:max(68px,calc(env(safe-area-inset-bottom) + 4.6dvh))}
+ .track{left:46%;bottom:calc(3dvh + env(safe-area-inset-bottom))}
+}
+@media(max-aspect-ratio:105/100){
+ nav{bottom:calc(60px + env(safe-area-inset-bottom))}
+ article,#s4,#s5{margin-bottom:56px;margin-top:-4.6dvh}
+ #stage{height:42.5%}
+ [data-page="4"] #stage{height:34.5%}
+ [data-page="5"] #stage{height:100%}
+ #heart{width:73dvh;left:calc(50% - 9.4dvh)}
+ .head,.woman,.man,.lipid{width:64dvh}
+ .head{left:calc(50% - 6.8dvh)}
+ #movieNote{top:49%}
+ .track{bottom:calc(119px + env(safe-area-inset-bottom))}
+}
+@media(max-aspect-ratio:105/100) and (max-height:745px){
+ #stage{height:38%}
+ [data-page="4"] #stage{height:29%}
+ .compare>*{min-height:27px}
+ #s4 .lead{margin-block:1.2rem}
+ .bpread{margin-top:1.4rem;padding-top:1.6rem}
+ #s6 .action{margin-top:1rem}
+ #s5 .scorebox{height:53rem;margin:3rem 0}
+}
+@media(max-aspect-ratio:105/100) and (max-height:635px){
+ article,#s4,#s5{margin-bottom:45px;margin-top:-6dvh}
+ nav{bottom:52px}
+ #s4 .compare>*{min-height:24px}
+ #s4 .lead{margin-block:1rem}
+ #s4 #riskNote{min-height:0;font-size:11px}
+ #s4 .year{margin:0}
+ #s4 h1{font-size:8.2rem}
+ #s10 .urgent{font-size:13px}
+ .tabs button{font-size:13px}
+ .author{margin-top:2rem}
+ #s6 .bpread p{font-size:12.5px;min-height:3.9em}
+ #s7 .small{margin-top:1rem}
+}
+@media(max-aspect-ratio:105/100){
+ .woman,.man,.lipid{width:max(67dvh,120vw);left:auto;right:-1%;transform:translate(0,-50%);background-size:201% 201%}
+ .head{width:max(65dvh,115vw);left:max(calc(50% - 6.8dvh),calc(101% - max(32.5dvh,57.5vw)))}
+ #stage:before{background:linear-gradient(180deg,#fcf9ef65,transparent 23% 70%,var(--paper) 96%)}
+}
+@media(min-aspect-ratio:106/100) and (max-height:530px){nav{bottom:62px}.track{left:40%}}
