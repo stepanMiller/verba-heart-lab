@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f6ee">
+<title>Сердце до симптомов · Юлия Кондальская · VERBA</title>
+<link rel="preload" href="assets/roman.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/sans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/slide01-hero.webp" as="image">
+<link rel="stylesheet" href="show.css">
+</head>
+<body data-page="1">
+<main id="show">
+<div id="stage">
+ <div class="art" id="a1"><div class="hero"></div><div class="sun"></div></div>
+ <div class="art" id="a2"><div class="frame woman"></div></div>
+ <div class="art" id="a3"><video id="heart" playsinline preload="auto" muted loop poster="assets/cover.jpg" src="assets/idle.mp4"></video></div>
+ <div class="art" id="a4"><div id="vessel"></div></div>
+ <div class="art" id="a5"></div>
+ <div class="art" id="a6"><div class="frame man"></div></div>
+ <div class="art" id="a7"><div class="frame lipid"></div></div>
+ <div class="art" id="a10"><div class="frame head"><div id="flow"></div></div></div>
+ <div id="curtain"></div>
+</div>
+<article id="s1" class="active">
+ <div class="copy">
+ <div class="eyebrow">Профилактическая кардиология</div>
+ <h1>Сердце<br><i>до симптомов</i></h1>
+ <p class="lead">Как понять свой сердечно-сосудистый риск и&nbsp;научиться им управлять</p>
+ <div class="author"><strong>Юлия Кондальская</strong><p>Врач-терапевт, кардиолог, заместитель главного врача по&nbsp;медицинской части курорта VERBA</p></div>
+ </div>
+</article>
+<article id="s2" hidden>
+ <div class="copy">
+ <h1>«Доктор, у меня<br><i>ничего не болит»</i></h1>
+ <p class="lead">Зачем идти к&nbsp;кардиологу,<br>если я хорошо себя чувствую?</p>
+ <div class="pair"><div><span class="eyebrow">Сегодня</span>Как я себя<br>чувствую?</div><div><span class="eyebrow">В будущем</span>Что влияет<br>на мой риск?</div></div>
+ </div>
+</article>
+<article id="s3" hidden>
+ <div class="copy">
+ <div class="eyebrow">Коронарные артерии</div>
+ <h1>Как сердце<br><i>получает кровь?</i></h1>
+ <p class="lead">От аорты отходят две коронарные артерии. По&nbsp;ним кровь поступает к&nbsp;сердечной мышце.</p>
+ <button class="action" id="enter"><span class="play"></span>Войти в артерию</button>
+ </div>
+</article>
+<article id="s4" hidden>
+ <div class="copy">
+ <h1>Один возраст.<br><i>Разный риск.</i></h1>
+ <p class="lead">Двум мужчинам по 50 лет. Оба хорошо себя чувствуют. Что у них различается?</p>
+ <div class="compare">
+ <div class="labels"><span>Фактор</span><span>Первый</span><span>Второй</span></div>
+ <button data-risk="0"><strong>Курение</strong><span>Не курит</span><em></em></button>
+ <button data-risk="1"><strong>Давление</strong><span>В норме</span><em></em></button>
+ <button data-risk="2"><strong>ХС ЛПНП</strong><span>В пределах цели</span><em></em></button>
+ <button data-risk="3"><strong>Диабет</strong><span>Нет</span><em></em></button>
+ </div>
+ <label class="year"><span>Сегодня</span><input id="years" type="range" min="0" max="100" value="34" aria-label="Длительность воздействия факторов"><span>Спустя годы</span></label>
+ <div class="small" id="riskNote" aria-live="polite"></div>
+ </div>
+</article>
+<article id="s5" hidden>
+ <div class="copy">
+ <h1>Как оценивают <i>общий риск?</i></h1>
+ <div class="scorebox">
+  <div class="factors">
+   <button data-factor="0">Возраст и пол</button><button data-factor="1">Курение</button>
+   <button data-factor="2">Верхнее давление</button><button data-factor="3">Холестерин</button>
+   <button data-factor="4">Регион риска</button>
+  </div>
+  <div class="silk"><svg aria-hidden="true" id="paths" viewBox="0 0 600 500" preserveAspectRatio="none"></svg></div>
+  <button class="dial" id="dial" aria-label="Показать пример SCORE2"><span class="eyebrow">SCORE2</span><span id="digits">10</span><i id="period">лет</i></button>
+ </div>
+ <div class="explain"><p class="lead" id="scoreText" aria-live="polite"></p><button class="textbtn" id="sample">Пример из исследования</button><button class="textbtn" id="region" hidden>Сменить регион</button></div>
+ </div>
+</article>
+<article id="s6" hidden>
+ <div class="copy">
+ <div class="eyebrow">Давление в кабинете врача</div>
+ <h1>«У меня рабочее <i>140</i>»</h1>
+ <p class="lead" id="bpLead">Повышенное давление можно годами не&nbsp;чувствовать.</p>
+ <div class="bpread"><div class="eyebrow" id="bpLabel">Порог гипертонии на приёме</div>
+ <strong id="threshold">Верхнее ≥ 140 или нижнее ≥ 90</strong>
+ <label class="bpcontrol" hidden><output id="bpNum" for="bp">140</output><input id="bp" aria-label="Верхнее давление в миллиметрах ртутного столба" type="range" value="140" min="110" max="170" step="5"><span>мм рт. ст.</span></label>
+ <p id="bpNote" aria-live="polite">Давление измеряют в мм рт. ст. Чтобы подтвердить диагноз, нужны повторные измерения.</p></div>
+ <button class="action" id="pressure"><span class="play"></span>Что чувствует стенка сосуда?</button>
+ </div>
+</article>
+<article id="s7" hidden>
+ <div class="copy">
+ <h1 id="lipTitle">Что стоит за цифрой<br><i>холестерина?</i></h1>
+ <div class="tabs" id="lipTabs"><button data-lip="0">ХС ЛПНП</button><button data-lip="1">АпоВ</button><button data-lip="2">Лп(а)</button></div>
+ <p class="lead" aria-live="polite" id="lipText"></p>
+ <button class="action" id="intoWall"><span class="play"></span>К стенке артерии</button>
+ <p class="small" id="lipNote">Частица показана условно.</p>
+ </div>
+</article>
+<article id="s10" hidden>
+ <div class="copy">
+ <div class="eyebrow">Ишемический инсульт</div>
+ <h1>Что происходит<br><i>в мозге?</i></h1>
+ <p class="lead" id="brainText" aria-live="polite"></p>
+ <div class="tabs" id="brainTabs"><button data-stroke="0">Кровоток</button><button data-stroke="1">Закупорка</button><button data-stroke="2">Ишемия</button></div>
+ <p class="urgent" id="warning">Симптомы могут возникнуть внезапно.</p>
+ </div>
+</article>
+<div id="film" hidden>
+ <div class="filmstage">
+  <video id="flight" playsinline muted preload="metadata" src="assets/preview.mp4#t=2.6" poster="assets/cover.jpg"></video>
+  <canvas id="fork" width="1280" height="720"></canvas>
+ </div>
+ <div class="filmControls">
+  <button id="backHeart">К сердцу</button>
+  <div class="track"><button id="hold">Пауза</button><input type="range" min="2.6" max="20" step=".04" value="2.6" id="seek" aria-label="Положение в артерии"><button id="audio">Звук</button></div>
+ </div>
+ <div id="movieNote"><span class="eyebrow">Коронарные артерии</span><p id="noteText"></p></div>
+</div>
+<header><img src="assets/mark.png" alt="VERBA"><button id="menu" aria-label="Содержание лекции" aria-haspopup="dialog"><span id="number">01</span><span class="menuicon"></span></button></header>
+<nav aria-label="Управление показом">
+ <button id="auto"><span class="play"></span><span id="autoLabel">Автопоказ</span></button>
+ <button id="prev" aria-label="Предыдущая сцена"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+ <button id="next" aria-label="Следующая сцена"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+<div class="pacer"></div>
+<dialog id="index">
+ <div class="dhead"><span class="eyebrow">Сердце до симптомов</span><button id="close" aria-label="Закрыть">×</button></div>
+ <div id="links"></div>
+ <details><summary>О визуализации и источниках</summary>
+ <p>Юлия Олеговна Кондальская, врач-терапевт, кардиолог. Фрагмент лекции, сцены 01–07 и 10. После седьмой сцены открывается отдельный эпизод об инсульте.</p>
+ <p>Иллюстрации и движение условны. Они показывают механизм, без точного соответствия размерам, скорости потока или срокам развития болезни. Пример SCORE2 взят из публикации авторов для людей 40–69 лет без установленных сердечно-сосудистых заболеваний и диабета. Личные данные не вводятся.</p>
+ <p><a href="https://my.clevelandclinic.org/health/body/22973-coronary-arteries">Коронарные артерии</a> · <a href="https://doi.org/10.1093/eurheartj/ehab309">SCORE2, 2021</a> · <a href="https://doi.org/10.1093/eurheartj/ehae178">Давление, ESC 2024</a> · <a href="https://doi.org/10.1093/eurheartj/ehz455">Липиды, ESC/EAS</a> · <a href="https://doi.org/10.1093/eurheartj/ehac361">Лп(а), EAS</a> · <a href="https://www.cdc.gov/stroke/about/index.html">Инсульт, CDC</a> · <a href="https://minzdrav.gov.ru/regional_news/33286-vrachi-nizhnevartovskoy-okb-proveli-ekstrennuyu-operatsiyu-80-letnemu-patsientu-s-insultom">Вызов скорой помощи, Минздрав России</a></p>
+ </details>
+ <div class="dfoot"><button id="expand">На весь экран</button><button id="replay">Смотреть с начала</button></div>
+</dialog>
+<noscript>Чтобы открыть интерактивную лекцию, включите JavaScript.</noscript>
+</main>
+<script src="brain.js"></script><script src="vessel.js"></script><script src="show.js"></script>
+</body>
+</html>
