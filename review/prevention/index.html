@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="author" content="Степан Миллер">
+  <meta name="application-name" content="VERBA Heart">
+  <title>Сердце до симптомов · Оценка риска и диагностика · VERBA</title>
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body>
+<noscript>Для интерактивных расчётов и выбора исследований включите JavaScript.</noscript>
+<main id="review">
+  <section class="screen risk" id="risk" aria-labelledby="risk-title">
+    <div class="risk-layout">
+      <div class="intro">
+        <div class="eyebrow">Оценка риска · Учебный пример</div>
+        <h1 id="risk-title">Не одна цифра.<br>Общий риск.</h1>
+        <div class="models" role="group" aria-label="Модель риска">
+          <button type="button" data-kind="esc" aria-pressed="true"><strong id="esc-tab">SCORE2</strong> <span>Европа</span></button>
+          <button type="button" data-kind="prevent" aria-pressed="false"><strong>PREVENT</strong> <span>США</span></button>
+        </div>
+        <p class="lead" id="question"></p>
+      </div>
+      <div class="readout" id="readout">
+        <div class="orbit">
+          <svg viewBox="0 0 400 400" role="presentation" aria-hidden="true">
+            <circle class="orbit-edge" cx="200" cy="200" r="191"/>
+            <circle class="orbit-dots" cx="200" cy="200" r="170"/>
+            <circle class="orbit-inside" cx="200" cy="200" r="141"/>
+            <circle id="arc" cx="200" cy="200" r="191" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/>
+            <g id="point"><circle r="9" cx="200" cy="9"/><circle r="4" cx="200" cy="9"/></g>
+          </svg>
+          <div class="estimate" aria-live="polite" aria-atomic="true">
+            <span class="micro" id="model"></span>
+            <div class="amount" id="value"></div>
+            <span id="horizon"></span>
+          </div>
+        </div>
+        <div class="read-options">
+          <div id="where">
+            <div class="select-line">
+              <label class="micro" for="region">Регион риска</label>
+              <span class="dropdown"><select id="region" aria-label="Регион риска ESC">
+                <option value="0">Низкий</option><option value="1">Умеренный</option>
+                <option value="2">Высокий</option><option value="3" selected>Очень высокий · Россия</option>
+              </select></span>
+            </div>
+            <button type="button" id="compare"></button>
+          </div>
+          <div id="what" hidden>
+            <div class="periods" role="group" aria-label="Период прогноза">
+              <button type="button" data-years="10" aria-pressed="true">10 лет</button>
+              <button type="button" data-years="30" aria-pressed="false">30 лет</button>
+            </div>
+            <div class="select-line">
+              <label class="micro" for="endpoint">Исход</label>
+              <span class="dropdown"><select id="endpoint">
+                <option value="0">Общий риск ССЗ</option>
+                <option value="1">Атеросклеротические ССЗ</option>
+                <option value="2">Сердечная недостаточность</option>
+              </select></span>
+            </div>
+            <p id="time-note"></p>
+          </div>
+          <p id="alert" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="inputs" role="group" aria-label="Параметры учебного примера">
+        <div class="row basics">
+          <label class="age">Возраст <input id="age" class="num" autocomplete="off" inputmode="numeric" maxlength="3" value="50" aria-label="Возраст, полных лет"></label>
+          <div class="duo" role="group" aria-label="Пол">
+            <button type="button" data-sex="m" aria-pressed="true" aria-label="Мужчина">М</button>
+            <button type="button" data-sex="f" aria-pressed="false" aria-label="Женщина">Ж</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="smoke" checked><i></i>Курит</label>
+        </div>
+        <div class="row pressure">
+          <label for="sbp">Верхнее давление</label>
+          <input type="range" id="slider" min="90" max="200" value="140" aria-label="Систолическое давление, мм рт. ст.">
+          <div><input id="sbp" class="num" inputmode="numeric" autocomplete="off" maxlength="3" value="140" aria-label="Систолическое АД"><small>мм рт. ст.</small></div>
+        </div>
+        <div class="row lipids">
+          <label>Общий холестерин <input class="num" id="tc" inputmode="decimal" autocomplete="off" maxlength="8" value="5,5"></label>
+          <label>ХС ЛПВП <input class="num" id="hdl" inputmode="decimal" autocomplete="off" maxlength="8" value="1,3"></label>
+          <span class="dropdown"><select id="units" aria-label="Единицы измерения холестерина"><option value="mmol">ммоль/л</option><option value="mg">мг/дл</option></select></span>
+        </div>
+        <div id="more" hidden>
+          <div class="row kidney">
+            <label>рСКФ <input class="num" id="egfr" inputmode="decimal" autocomplete="off" maxlength="6" value="90"><small>мл/мин/1,73 м²</small></label>
+            <label>ИМТ <input class="num" id="bmi" inputmode="decimal" autocomplete="off" maxlength="5" value="25"><small>кг/м²</small></label>
+          </div>
+          <div class="row therapy">
+            <label class="switch"><input type="checkbox" id="diabetes"><i></i>Диабет</label>
+            <label class="switch"><input type="checkbox" id="treated"><i></i>Лечение АГ</label>
+            <label class="switch"><input type="checkbox" id="statin"><i></i>Статин</label>
+          </div>
+        </div>
+        <div class="hintline">
+          <p id="hint"></p>
+          <button type="button" id="reset" aria-label="Вернуть исходный пример"><span aria-hidden="true">↺</span> Сбросить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="notes" aria-labelledby="notes-title">
+  <div class="notes-top"><span class="eyebrow">Сердце до симптомов</span><button type="button" class="circle" id="close" aria-label="Закрыть">×</button></div>
+  <article id="body-notes"></article>
+</dialog>
+<script type="module" src="./review.mjs"></script>
+</body>
+</html>
