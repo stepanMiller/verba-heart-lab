@@ -138,11 +138,9 @@ h3{font-size:clamp(30px,min(2.65vw,4.45vh),49px);line-height:1.06;letter-spacing
 .menu{grid-area:menu;margin-top:clamp(21px,3.8vh,44px);border-top:1px solid var(--line);align-self:start}
 .method{border-bottom:1px solid var(--line)}
 .method-pick{position:relative;text-align:left;width:100%;min-height:clamp(48px,5.9vh,72px);font-size:clamp(16px,1.31vw,23px);gap:8px;color:#535951;transition:color .3s,padding .3s}
-.method-pick i{display:inline-block;font:20px/1 Arial;transition:transform .3s;opacity:.65}
 .method-pick:before{position:absolute;left:0;top:50%;content:"";width:7px;height:7px;border-radius:50%;background:var(--olive);transform:translateY(-50%) scale(0);transition:transform .3s}
 .is-picked .method-pick{padding-left:19px;font-weight:550;color:#44573b}
 .is-picked .method-pick:before{transform:translateY(-50%)}
-.is-picked .method-pick i{transform:rotate(45deg);opacity:1}
 .method-pick:hover{color:var(--olive)}
 .art{position:absolute;right:calc(-1 * var(--pad));top:calc(-1 * clamp(50px,7svh,85px));width:65%;height:calc(48% + 6svh);pointer-events:none;display:flex;justify-content:flex-end;isolation:isolate;
   -webkit-mask-image:linear-gradient(to top,transparent 0%,black 22%,black 82%,transparent);
@@ -297,7 +295,6 @@ dialog a:hover{text-decoration:underline}
   .art:after,.function:not(.is-cavi) .art:after{background:linear-gradient(90deg,var(--paper),transparent 25%,transparent 96%,var(--paper))}
   .menu{margin:10px 0 0}
   .method-pick{min-height:54px;font-size:17px;scroll-margin-top:15px}
-  .is-picked .method-pick i{transform:rotate(135deg)}
   .panel{min-height:0;padding:11px 0 23px;width:100%}
   .level{font-size:11px;letter-spacing:.09em}
   h3{font-size:clamp(27px,7vw,36px)}

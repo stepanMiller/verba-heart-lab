@@ -18,7 +18,7 @@ const references=[
   [lipids,coronary,['ESC · заболевания периферических артерий и аорты, 2024','https://doi.org/10.1093/eurheartj/ehae179']]
 ];
 function links(refs) {
-  return '<h4>Источники</h4>'+refs.map(([label,href])=>`<a target="_blank" rel="noreferrer" href="${href}">${label} ↗</a>`).join('');
+  return '<h4>Источники</h4>'+refs.map(([label,href])=>`<a target="_blank" rel="noreferrer" href="${href}">${label}</a>`).join('');
 }
 export const notes=[
   `<h2 id="notes-title">Как читать результат</h2>

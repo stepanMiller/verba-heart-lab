@@ -78,7 +78,7 @@ function render(){
   byId('horizon').textContent=bad?'':('за '+(aha?years:10)+' лет');
   if(!aha&&!bad){
     const alt=p.region===3?0:3;
-    byId('compare').innerHTML=(alt===0?'В регионе низкого риска':'В регионе очень высокого риска')+' <strong>'+pct(r.regions[alt])+'%</strong> <span aria-hidden="true">↗</span>';
+    byId('compare').innerHTML=(alt===0?'В регионе низкого риска':'В регионе очень высокого риска')+' <strong>'+pct(r.regions[alt])+'%</strong>';
   }
 }
 for(const id of numbers) {
@@ -131,7 +131,7 @@ function buildDiagnostics(t,idx) {
       <img class="still" alt="" draggable="false" src="${sources[t.art]}">${cavi}
     </div>
     <div class="menu" role="group" aria-label="${t.label}">
-      ${t.items.map(([name],i)=>`<div class="method"><button type="button" class="method-pick" data-item="${i}" aria-controls="${t.id}-reading"><span>${name}</span><i aria-hidden="true">↗</i></button></div>`).join('')}
+      ${t.items.map(([name],i)=>`<div class="method"><button type="button" class="method-pick" data-item="${i}" aria-controls="${t.id}-reading"><span>${name}</span></button></div>`).join('')}
     </div>
     <div class="panel" id="${t.id}-reading" aria-live="polite"></div>
   </div>`;
